@@ -1,0 +1,2 @@
+const {handle,cloud}=require('../../lib/api.cjs');
+exports.handler=async(event)=>{let statusCode=200,body;try{if(event.httpMethod!=='POST')throw Error('POST required');if((event.body||'').length>20000)throw Error('Request too large');body=await handle(JSON.parse(event.body),cloud())}catch(e){statusCode=400;body={error:e.message}}return {statusCode,headers:{'Content-Type':'application/json','Cache-Control':'no-store'},body:JSON.stringify(body)}};
